@@ -1,4 +1,4 @@
-Authorization in appy is implemented via the hapi ``scope`` endpoint property and the appy permission system.  Before we discuss the permission system, lets have a quick explanation of how scopes work.
+Authorization in appy is implemented via the hapi ``scope`` endpoint property and the appy permission system.  Before we discuss the permission system, lets look at a quick explanation of how scopes work.
 
 # Scopes
 
