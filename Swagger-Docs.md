@@ -1,6 +1,6 @@
-Once you have installed appy and seeded the database with ``gulp seed``, you are ready to start exploring your endpoints via the swagger docs.  Using the default configuration, you can start up your server with ``gulp`` and point a browser to [http://localhost:8125/](http://localhost:8125/) to view the swagger docs.  
+Once you have installed appy and seeded the database with ``$ gulp seed``, you are ready to start exploring your endpoints via the swagger docs.  Using the default configuration, you can start up your server with ``$ gulp`` and point a browser to [http://localhost:8125/](http://localhost:8125/) to view the swagger docs.  
 
-To login, expand the ``/user/login`` endpoint, click on the box under ``Example Value`` to the right to populate the request body on the left, and use values ``test@superadmin.com`` for the email and ``root`` for the password.  This should give you a response similar to the following:
+To login, expand the ``POST /user/login`` endpoint, click on the box under ``Example Value`` to the right to populate the request body on the left, and use values ``test@superadmin.com`` for the email and ``root`` for the password.  Now click the ``Try it out!`` button under the body.  This should give you a response similar to the following:
 
 ```javascript
 {
@@ -25,3 +25,7 @@ To login, expand the ``/user/login`` endpoint, click on the box under ``Example 
   ]
 }
 ```
+
+You can now copy the token values for either ``authHeader`` or ``refreshToken`` to access any endpoints requiring authentication (for more details on authentication check out the authentication page).  To test this out, try pasting the token into the value for ``authorization`` on the ``GET /user`` endpoint, scroll down past the query parameters, and again click the ``Try it out!`` button.  This should respond with a list of the seed users.
+
+Congrats! You can now use your token values (as long as they are valid) to explore the remaining endpoints and play with different query parameters.
