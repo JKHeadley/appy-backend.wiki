@@ -1,5 +1,5 @@
 # Getting Started
-- Logging in with the swagger docs
+- [Logging in with the swagger docs](Swagger Docs)
 
 # Detailed Explanations
 - Authentication
