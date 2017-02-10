@@ -10,7 +10,7 @@ Endpoint ``X`` contains a scope array with values:
 ['root','readUser']
 ```
   
-User ``A`` authenticates with a scope credential with values:
+User ``A`` authenticates with scope values:
 
 ```
 ['root','updateUser','createUser']
