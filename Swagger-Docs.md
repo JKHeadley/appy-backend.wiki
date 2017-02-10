@@ -26,6 +26,6 @@ To login, expand the ``POST /user/login`` endpoint, click on the box under ``Exa
 }
 ```
 
-You can now copy the token values for either ``authHeader`` or ``refreshToken`` to access any endpoints requiring authentication (for more details on authentication check out the authentication page).  To test this out, try pasting the token into the value for ``authorization`` on the ``GET /user`` endpoint, scroll down past the query parameters, and again click the ``Try it out!`` button.  This should respond with a list of the seed users.
+You can now copy the token values for either ``authHeader`` or ``refreshToken`` to access any endpoints requiring authentication (for more details on authentication check out the [authentication](https://github.com/JKHeadley/appy/wiki/Authentication) page).  To test this out, try pasting the token into the value for ``authorization`` on the ``GET /user`` endpoint, scroll down past the query parameters, and again click the ``Try it out!`` button.  This should respond with a list of the seed users.
 
 Congrats! You can now use your token values (as long as they are valid) to explore the remaining endpoints and play with different query parameters.
