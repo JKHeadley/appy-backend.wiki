@@ -4,7 +4,29 @@ Authorization in appy is implemented via the hapi ``scope`` endpoint property an
 
 A scope object is just an array of string values.  In a nutshell, if an endpoint's scope property contains values, whenever a user authenticates their auth credentials must contain a scope object that has at least one value that matches a value in the endpoint's scope in order for them to be authorized to access that endpoint.  To further clarify, consider this example:
 
-Endpoint ``X`` contains a scope array with values ['root','readUser'].  User ``A`` authenticates with a scope credential with values ['root','updateUser','createUser'], user ``B`` with values ['readUser','updateUser','createUser'] and user ``C`` with values ['updateUser','createUser','deleteUser'].
+Endpoint ``X`` contains a scope array with values:
+ 
+```
+['root','readUser']
+```
+  
+User ``A`` authenticates with a scope credential with values:
+
+```
+['root','updateUser','createUser']
+```
+
+User ``B`` with values: 
+
+```
+['readUser','updateUser','createUser']
+```
+
+and user ``C`` with values:
+
+```
+['updateUser','createUser','deleteUser']
+```
 
 In this example, both user ``A`` and user ``B`` will be authorized to access endpoint ``X`` since their scope contains at least one value in the endpoint's scope.  However user ``C`` will be denied access to endpoint ``X`` due to insufficient scope.
 
