@@ -12,4 +12,60 @@ In this example, both user ``A`` and user ``B`` will be authorized to access end
 
 User scopes in appy are generated based on a combination of the user's ``Role``, ``Groups``, and ``Permissions``.  Each user is required to be assigned to a role, and can optionally be associated with one or groups.  Users, roles, and groups can in turn each be associated with one or more permissions.  When a permission is assigned to a user, role, or group, an ``enabled`` property comes along with the association, which can either be set to true or false.  
 
-A user's `effective` permissions result from a combination of their assigned permissions and any permissions assigned to their role or groups.  The ``enabled`` flag allows permissions to override each other based on priority, with user permissions containing the highest priority, followed by group permissions then role permissions.  
+A user's `effective` permissions result from a combination of their assigned permissions and any permissions assigned to their role or groups.  The ``enabled`` flag allows permissions to override each other based on priority, with user permissions containing the highest priority, followed by group permissions then role permissions:
+
+```
+User->Group->Role
+```
+
+This allows easy and specific configuration of user endpoint access.  In general, a user will gain the majority of it's permissions through it's role.  Those permissions will be further defined by any groups the user belongs to.  Finally a user might have a few specific permissions assigned directly to them.  A user's scope final scope is a combination of the user's role, groups, and effective permissions.  See below for an example:
+
+User: ``'test@manager.com'``
+Role: ``'Admin'``
+Role Permissions: 
+
+```javacript
+[
+  { name:'readUser', enabled:true },
+  { name:'updateUser', enabled:true },
+  { name:'addUserPermissions', enabled:true },
+  { name:'removeUserPermissions', enabled:true }
+]
+```
+
+Groups: ``['Managers']``
+Group Permissions: 
+
+```javacript
+[
+  { name:'updateUser', enabled:false },
+]
+```
+
+User Permissions: 
+
+```javacript
+[
+  { name:'removeUserPermissions', enabled:false },
+]
+```
+
+Final Scope:
+
+```javacript
+['Admin','Managers','readUser','addUserPermissions']
+``` 
+
+appy comes pre-defined (run ``$ gulp seed``) with several different user/group/role combinations that you can test out.  See the page on [Swagger Docs](https://github.com/JKHeadley/appy/wiki/Swagger-Docs) to learn how to login and access these test user emails via the ``GET /user`` endpoint (all passwords are ``root``).  It should also be pointed out that a user's final scope is sent as part of the response to the client when the user logs in, as these scope values could prove useful for client-side authorization as well.
+
+# Authorization Options
+
+While the appy permission system allows for detailed control over user authorization, this is not always necessary, particularly with smaller apps.  For this reason appy adds the names of the user's role and groups to the user's scope.  These values can be used for a much simpler, broader level of authorization.
+
+## Generating Scopes and Permissions
+
+By default, appy (via [rest-hapi](https://github.com/JKHeadley/rest-hapi)) automatically generates scope values specific to each generated endpoint.  If the database has been seeded (via ``$ gulp seed``), then user permissions are also generated that match the generated endpoint scope values.  This makes endpoint authorization a simple task of assigning existing permissions/roles/groups to users.  
+
+However, when a new model is added to the appy starter code, endpoint scopes will be automatically generated but the corresponding permissions will not.  To generate new permissions and update the list, run the command ``$ gulp update-permissions``.
+
+For more details on scope generation and how to manually add scope values, see the rest-hapi [readme section](https://github.com/JKHeadley/rest-hapi#authorization) on authorization.
