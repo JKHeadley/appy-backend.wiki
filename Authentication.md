@@ -24,4 +24,20 @@ In this strategy, a unique session db document is created upon user login that c
 - Least efficient option as multiple database queries are made for every request that needs authentication, along with extra cpu usage for generating a fresh token on every request.
 - Much more complex on the server side, and slightly more complex for the client if they wish to use the fresh tokens in the response header.
 
-# Refresh Token 
+# Refresh Token
+
+This strategy aims to combine the Standard Token and Session strategies to result in a strategy that is both secure and efficient.  With this strategy when a user logs in, they receive a response containing both a standard token, and a refresh token that is identical to the session token.  The main difference here is that the expiration date of the standard (or 'access') token is set to a very short period (usually only a few minutes).  The existence of this access token means that the majority of requests can be treated identically to the Standard Token strategy, which means efficient processing and no database queries.  However once the access token expires, the client can switch to using the refresh token on the next request.  This token is then treated identically to the Session strategy.  When a refresh token is validated, a fresh set of refresh and access tokens are sent back to the client in the response header.  The client can then resume using the more efficient access token.  
+
+Since the refresh token is tied to a session, it can be invalidated the same way a session token can.  While the access token can't be invalidated, its short lifespan reduces the potential security threat.  This results in the Refresh Token strategy being more secure than the Standard Token strategy, and more efficient than the Session strategy.
+
+## Pros
+- Best of both worlds as far as security and efficiency.
+- Client does not have to force user to re-login
+
+## Cons
+- Most complex option on both client and server side
+- Not as efficient as Standard Token, but almost.
+- Not as secure as Session, but almost.
+
+
+**NOTE** The appy authentication strategy can be set by modifying the ``restHapiConfig.authStrategy`` property in ``config.js``.
