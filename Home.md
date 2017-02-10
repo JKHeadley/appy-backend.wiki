@@ -3,4 +3,4 @@
 
 # Detailed Explanations
 - [Authentication](https://github.com/JKHeadley/appy/wiki/Authentication)
-- Authorization
+- [Authorization](https://github.com/JKHeadley/appy/wiki/Authorization)
