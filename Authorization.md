@@ -32,7 +32,7 @@ In this example, both user ``A`` and user ``B`` will be authorized to access end
 
 # appy Permission System
 
-User scopes in appy are generated based on a combination of the user's ``Role``, ``Groups``, and ``Permissions``.  Each user is required to be assigned to a role, and can optionally be associated with one or groups.  Users, roles, and groups can in turn each be associated with one or more permissions.  When a permission is assigned to a user, role, or group, an ``enabled`` property comes along with the association, which can either be set to true or false.  
+User scopes in appy are generated based on a combination of the user's ``Role``, ``Groups``, and ``Permissions``.  Each user is required to be assigned to a role, and can optionally be associated with one or more groups.  Users, roles, and groups can in turn each be associated with one or more permissions.  When a permission is assigned to a user, role, or group, an ``enabled`` property comes along with the association, which can either be set to true or false.  
 
 A user's `effective` permissions result from a combination of their assigned permissions and any permissions assigned to their role or groups.  The ``enabled`` flag allows permissions to override each other based on priority, with user permissions containing the highest priority, followed by group permissions then role permissions:
 
