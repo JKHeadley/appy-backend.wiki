@@ -78,11 +78,11 @@ Final Scope:
 ['Admin','Managers','readUser','addUserPermissions']
 ``` 
 
-appy comes pre-defined (run ``$ gulp seed``) with several different user/group/role combinations that you can test out.  See the page on [Swagger Docs](https://github.com/JKHeadley/appy/wiki/Swagger-Docs) to learn how to login and access these test user emails via the ``GET /user`` endpoint (all passwords are ``root``).  It should also be pointed out that a user's final scope is sent as part of the response to the client when the user logs in, as these scope values could prove useful for client-side authorization as well.
+appy comes pre-defined (run ``$ gulp seed``) with several different user/group/role combinations that you can test out.  See the page on [Swagger Docs](https://github.com/JKHeadley/appy/wiki/Swagger-Docs) to learn how to login and access the test user emails via the ``GET /user`` endpoint (all passwords are ``root``).  It should also be pointed out that a user's final scope is sent as part of the response to the client when the user logs in, as these scope values could prove useful for client-side authorization as well.
 
 # Authorization Options
 
-While the appy permission system allows for detailed control over user authorization, this is not always necessary, particularly with smaller apps.  For this reason appy adds the names of the user's role and groups to the user's scope.  These values can be used for a much simpler, broader level of authorization.
+While the appy permission system allows for detailed control over user authorization, this is not always necessary (particularly when building smaller apps).  For this reason appy adds the names of the user's role and groups to the user's scope.  These values can be used for a much simpler, broader level of authorization.
 
 ## Generating Scopes and Permissions
 
