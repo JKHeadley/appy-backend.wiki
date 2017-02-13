@@ -78,7 +78,7 @@ Final User Scope:
 ['Admin','Managers','readUser','addUserPermissions']
 ``` 
 
-appy comes pre-defined (run ``$ gulp seed``) with several different user/group/role combinations that you can test out.  See the page on [Swagger Docs](https://github.com/JKHeadley/appy/wiki/Swagger-Docs) to learn how to login and access the test user emails via the ``GET /user`` endpoint (all passwords are ``root``).  It should also be pointed out that a user's final scope is sent as part of the response to the client when the user logs in, as these scope values could prove useful for client-side authorization as well.
+appy comes pre-defined (run ``$ gulp seed``) with several different user/group/role combinations that you can test out.  See the page on [Swagger Docs](https://github.com/JKHeadley/appy/wiki/Swagger-Docs) to learn how to login and access the test user emails via the ``GET /user`` endpoint (all passwords are ``root``).  It should also be pointed out that a user's final scope is sent as part of the response to the client when the user logs in, since these scope values could prove useful for client-side authorization as well.
 
 # Authorization Options
 
