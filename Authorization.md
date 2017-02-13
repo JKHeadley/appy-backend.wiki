@@ -42,7 +42,6 @@ User->Group->Role
 
 After permission priorities have been resolved, only the permissions with their ``enabled`` flag set to true will be added to the user's scope.  This allows easy and specific configuration of user endpoint access.  In general, a user will gain the majority of it's permissions through it's role.  Those permissions will be further defined by any groups the user belongs to.  Finally a user might have a few specific permissions assigned directly to them.  A user's scope final scope is a combination of the user's role, groups, and effective permissions.  See below for an example:
 
-User: ``'test@manager.com'``
 Role: ``'Admin'``
 Role Permissions: 
 
@@ -64,6 +63,7 @@ Group Permissions:
 ]
 ```
 
+User: ``'test@manager.com'``
 User Permissions: 
 
 ```javacript
@@ -72,7 +72,7 @@ User Permissions:
 ]
 ```
 
-Final Scope:
+Final User Scope:
 
 ```javacript
 ['Admin','Managers','readUser','addUserPermissions']
