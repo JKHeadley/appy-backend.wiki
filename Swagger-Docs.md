@@ -1,6 +1,6 @@
 Once you have installed appy and seeded the database with ``$ gulp seed``, you are ready to start exploring your endpoints via the swagger docs.  Using the default configuration, you can start up your server with ``$ gulp`` and point a browser to [http://localhost:8125/](http://localhost:8125/) to view the swagger docs.  
 
-To login, expand the ``POST /user/login`` endpoint, click on the box under ``Example Value`` to the right to populate the request body on the left, and use values ``test@superadmin.com`` for the email and ``root`` for the password.  Now click the ``Try it out!`` button under the body.  This should give you a response similar to the following:
+To login, expand the ``POST /login`` endpoint, click on the box under ``Example Value`` to the right to populate the request body on the left, and use values ``test@superadmin.com`` for the email and ``root`` for the password.  Now click the ``Try it out!`` button under the body.  This should give you a response similar to the following:
 
 ```javascript
 {
