@@ -41,50 +41,87 @@ In this example, both user ``A`` and user ``B`` will be authorized to access end
 
 # appy Permission System
 
-User scopes in appy are generated based on a combination of the user's ``Role``, ``Groups``, and ``Permissions``.  Each user is required to be assigned to a role, and can optionally be associated with one or more groups.  Users, roles, and groups can in turn each be associated with one or more permissions.  When a permission is assigned to a user, role, or group, an ``enabled`` property comes along with the association, which can either be set to true or false.  
+User scopes in appy are generated based on a combination of the user's ``Role``, ``Groups``, and ``Permissions``.  Each user is required to be assigned to a role, and can optionally be associated with one or more groups.  Users, roles, and groups can in turn each be associated with one or more permissions.  When a permission is assigned to a user, role, or group, a ``state`` property comes along with the association, which can either be set to `Included`, `Excluded`, or `Forbidden`.  
 
-A user's `effective` permissions result from a combination of their assigned permissions and any permissions assigned to their role or groups.  The ``enabled`` flag allows permissions to override each other based on priority, with user permissions containing the highest priority, followed by group permissions then role permissions:
+A user's `effective` permissions result from a combination of their assigned permissions and any permissions assigned to their role or groups.  The ``state`` property allows permissions to override each other based on priority, with user permissions containing the highest priority, followed by group permissions then role permissions:
 
 ```
 User->Group->Role
 ```
 
-After permission priorities have been resolved, only the permissions with their ``enabled`` flag set to true will be added to the user's scope.  This allows easy and specific configuration of user endpoint access.  In general, a user will gain the majority of it's permissions through it's role.  Those permissions will be further defined by any groups the user belongs to.  Finally a user might have a few specific permissions assigned directly to them.  A user's scope final scope is a combination of the user's role, groups, and effective permissions.  See below for an example:
+After permission priorities have been resolved, permissions with state ``Included`` will be added to the user's allowed scope, and permissions with state ``Forbidden`` will be added to the user's forbidden scope.  This allows easy and specific configuration of user endpoint access.  In general, a user will gain the majority of it's permissions through it's role.  Those permissions will be further defined by any groups the user belongs to.  Finally a user might have a few specific permissions assigned directly to them.  A user's final scope is a combination of the user's role, groups, and effective permissions.  The examples below are a bit contrived, but should give you a good idea of how the permission system works with a user's scope:
 
 User's Role: ``'Admin'``
 Role Permissions: 
 
-```javacript
+```javascript
 [
-  { name:'readUser', enabled:true },
-  { name:'updateUser', enabled:true },
-  { name:'addUserPermissions', enabled:true },
-  { name:'removeUserPermissions', enabled:true }
+  { name:'readUser', state:'Included' },
+  { name:'updateUser', state:'Included' },
+  { name:'addUserPermissions', state:'Included' },
+  { name:'removeUserPermissions', state:'Included' }
 ]
 ```
 
 User's Groups: ``['Managers']``
 Group Permissions: 
 
-```javacript
+```javascript
 [
-  { name:'updateUser', enabled:false },
+  { name:'updateUser', state:'Excluded' },
 ]
 ```
 
 User: ``'test@manager.com'``
 User Permissions: 
 
-```javacript
+```javascript
 [
-  { name:'removeUserPermissions', enabled:false },
+  { name:'removeUserPermissions', state:'Excluded' },
 ]
 ```
 
 Final User Scope:
 
-```javacript
+```javascript
 ['Admin','Managers','readUser','addUserPermissions']
+``` 
+
+---
+
+User's Role: ``'SuperAdmin'``
+Role Permissions: 
+
+```javascript
+[
+  { name:'user', state:'Included' },
+  { name:'deleteUser', state:'Included' }
+]
+```
+
+User's Groups: ``['Creators']``
+Group Permissions: 
+
+```javascript
+[
+  { name:'deleteUser', state:'Forbidden' },
+  { name:'updateUser', state:'Forbidden' },
+]
+```
+
+User: ``'test@creator.com'``
+User Permissions: 
+
+```javascript
+[
+  { name:'updateUser', state:'Included' },
+]
+```
+
+Final User Scope:
+
+```javascript
+['SuperAdmin','Creators','user','updateUser','-deleteUser']
 ``` 
 
 appy comes pre-defined (run ``$ gulp seed``) with several different user/group/role combinations that you can test out.  See the page on [Swagger Docs](https://github.com/JKHeadley/appy/wiki/Swagger-Docs) to learn how to login and access the test user emails via the ``GET /user`` endpoint (all passwords are ``root``).  It should also be pointed out that a user's final scope is sent as part of the response to the client when the user logs in, since these scope values could prove useful for client-side authorization as well.
