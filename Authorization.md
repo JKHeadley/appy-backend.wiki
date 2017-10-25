@@ -2,12 +2,16 @@ Authorization in appy is implemented via the hapi ``scope`` endpoint property an
 
 # Scopes
 
-A scope object is just an array of string values.  In a nutshell, if an endpoint's scope property contains values, whenever a user authenticates their auth credentials must contain a scope object that has at least one value that matches a value in the endpoint's scope in order for them to be authorized to access that endpoint.  To further clarify, consider this example:
+A scope object is just an array of string values.  In a nutshell, if an endpoint's scope property contains values, whenever a user authenticates their auth credentials must contain a scope object that has at least one value that matches a value in the endpoint's scope in order for them to be authorized to access that endpoint. Below is the description of the `scope` route property from the hapi docs:
+
+> `scope` - the application scope required to access the route. Value can be a scope string or an array of scope strings. The authenticated credentials object scope property must contain at least one of the scopes defined to access the route. If a scope string begins with a + character, that scope is required. If a scope string begins with a ! character, that scope is forbidden. For example, the scope ['!a', '+b', 'c', 'd'] means the incoming request credentials' scope must not include 'a', must include 'b', and must include one of 'c' or 'd'. You may also access properties on the request object (query and params) to populate a dynamic scope by using {} characters around the property name, such as 'user-{params.id}'. Defaults to false (no scope requirements).
+
+ To further clarify, consider this example:
 
 Endpoint ``X`` contains a scope array with values:
  
 ```
-['root','readUser']
+['root','readUser','!-readUser']
 ```
   
 User ``A`` authenticates with scope values:
@@ -22,13 +26,18 @@ User ``B`` with values:
 ['readUser','updateUser','createUser']
 ```
 
-and user ``C`` with values:
+User ``C`` with values:
 
 ```
 ['updateUser','createUser','deleteUser']
 ```
 
-In this example, both user ``A`` and user ``B`` will be authorized to access endpoint ``X`` since their scope contains at least one value in the endpoint's scope.  However user ``C`` will be denied access to endpoint ``X`` due to insufficient scope.
+and user ``D`` with values:
+
+```
+['root','-readUser']
+```
+In this example, both user ``A`` and user ``B`` will be authorized to access endpoint ``X`` since their scope contains at least one value in the endpoint's allowed scope.  However user ``C`` and user ``D`` will be denied access to endpoint ``X`` due to insufficient scope.
 
 # appy Permission System
 
