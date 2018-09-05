@@ -128,7 +128,7 @@ appy comes pre-defined (run ``$ gulp seed``) with several different user/group/r
 
 # Permission Structure
 
-Individual permissions for generated endpoints typically exist in some combination of a `verb`, `resource`, and `association`. The particular combination describes which endpoints the permission effects. Below are some examples:
+Individual permissions for generated endpoints typically exist in some combination of a `verb`, `resource`, and `association`. The particular combination describes which endpoints the permission affects. Below are some examples:
 
 `[verb][resource]`, Ex: `createUser`
 - Effects the `POST /user` endpoint
