@@ -128,7 +128,7 @@ appy comes pre-defined (run ``$ gulp seed``) with several different user/group/r
 
 # Permission Structure
 
-Individual permissions for generated endpoints typically exist in some combination of a `verb`, `resource`, and `association`. The particular combination describes which endpoints the permission affects. Below are some examples:
+Individual permissions for [generated endpoints](https://resthapi.com/docs/creating-endpoints.html) typically exist in some combination of a `verb`, `resource`, and `association`. The particular combination describes which endpoints the permission affects. Below are some examples:
 
 `[verb][resource]`, Ex: `createUser`
 - Effects the `POST /user` endpoint
@@ -143,7 +143,7 @@ Individual permissions for generated endpoints typically exist in some combinati
 
 `[verb][resource][association]`, Ex: `removeUserBlogs `
 - Effects specific association endpoints for that resource.
-- Ex: `DELETE /user/{ownerId}/blog` and `DELETE /user/{ownerId}/group/{childId}`
+- Ex: `DELETE /user/{ownerId}/blog` and `DELETE /user/{ownerId}/blog/{childId}`
 
 How these permissions affect access to the endpoints for an individual user depends on their state (Included, Excluded, or Forbidden) and how they are assigned to the user (via a Role, Group, or directly to the User). See the [hierarchy description above](#appy-permission-system). 
 
