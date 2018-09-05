@@ -136,4 +136,4 @@ By default, appy (via [rest-hapi](https://github.com/JKHeadley/rest-hapi)) autom
 
 However, when a new model is added to the appy starter code, endpoint scopes will be automatically generated but the corresponding permissions will not.  To generate new permissions and update the list, run the command ``$ gulp update-permissions``.
 
-For more details on scope generation and how to manually add scope values, see the rest-hapi [readme section](https://github.com/JKHeadley/rest-hapi#authorization) on authorization.
+For more details on scope generation and how to manually add scope values, see the rest-hapi [docs](https://resthapi.com/docs/authorization.html) on authorization.
