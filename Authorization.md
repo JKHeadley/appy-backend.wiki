@@ -145,7 +145,13 @@ Individual permissions for generated endpoints typically exist in some combinati
 - Effects specific association endpoints for that resource.
 - Ex: `DELETE /user/{ownerId}/blog` and `DELETE /user/{ownerId}/group/{childId}`
 
+How these permissions effect access to the endpoints for an individual user depends on their state (Included, Excluded, or Forbidden) and how they are assigned to the user (via a Role, Group, or directly to the User). See the [hierarchy description above](#appy-permission-system). 
+
 These generated permissions directly relate to scope values generated for endpoints through rest-hapi. See [the rest-hapi docs](https://resthapi.com/docs/authorization.html#generating-route-scopes) for an example with a full list of scope values.
+
+## Combining Permissions
+
+
 
 
 
