@@ -147,7 +147,7 @@ Individual permissions for [generated endpoints](https://resthapi.com/docs/creat
 
 How these permissions affect access to the endpoints for an individual user depends on their state (Included, Excluded, or Forbidden) and how they are assigned to the user (via a Role, Group, or directly to the User). See the [hierarchy description above](#appy-permission-system). 
 
-These generated permissions directly relate to scope values generated for endpoints through rest-hapi. See [the rest-hapi docs](https://resthapi.com/docs/authorization.html#generating-route-scopes) for an example with a full list of scope values.
+These generated permissions directly relate to scope values generated for endpoints through rest-hapi. See [the rest-hapi docs](https://resthapi.com/docs/authorization.html#generating-route-scopes) for an example with a full list of [endpoint scope values](#scopes).
 
 ## Combining Permissions
 
