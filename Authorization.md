@@ -126,6 +126,29 @@ Final User Scope:
 
 appy comes pre-defined (run ``$ gulp seed``) with several different user/group/role combinations that you can test out.  See the page on [Swagger Docs](https://github.com/JKHeadley/appy/wiki/Swagger-Docs) to learn how to login and access the test user emails via the ``GET /user`` endpoint (all passwords are ``root``).  It should also be pointed out that a user's final scope is sent as part of the response to the client when the user logs in, since these scope values could prove useful for client-side authorization as well.
 
+# Permission Structure
+
+Individual permissions for generated endpoints typically exist in some combination of a `verb`, `resource` and `association`. The particular combination describes which endpoints the permission effects. Below are some examples:
+
+`[verb][resource]`, Ex: `createUser`
+- Effects the `POST /user` endpoint
+
+`[verb]`, Ex: `update`
+- Effects all `PUT /[resource]` endpoints. 
+- Ex: `PUT /user/{_id}` or `PUT /blog/{_id}`
+
+`[resource]`, Ex: `user`
+- Effects all `user` endpoints, including association endpoints. 
+- Ex: `POST /user`, `DELETE /user/{_id}`, or `POST /user/{ownerId}/blog`
+
+`[verb][resource][association]`, Ex: `removeUserBlogs `
+- Effects specific association endpoints for that resource.
+- Ex: `DELETE /user/{ownerId}/blog` and `DELETE /user/{ownerId}/group/{childId}`
+
+These generated permissions directly relate to scope values generated for endpoints through rest-hapi. See [the rest-hapi docs](https://resthapi.com/docs/authorization.html#generating-route-scopes) for an example with a full list of scope values.
+
+
+
 # Authorization Options
 
 While the appy permission system allows for detailed control over user authorization, this is not always necessary (particularly when building smaller apps).  For this reason appy adds the names of the user's role and groups to the user's scope.  These values can be used for a much simpler, broader level of authorization.
