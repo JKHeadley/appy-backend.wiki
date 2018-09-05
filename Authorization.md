@@ -145,15 +145,22 @@ Individual permissions for generated endpoints typically exist in some combinati
 - Effects specific association endpoints for that resource.
 - Ex: `DELETE /user/{ownerId}/blog` and `DELETE /user/{ownerId}/group/{childId}`
 
-How these permissions effect access to the endpoints for an individual user depends on their state (Included, Excluded, or Forbidden) and how they are assigned to the user (via a Role, Group, or directly to the User). See the [hierarchy description above](#appy-permission-system). 
+How these permissions affect access to the endpoints for an individual user depends on their state (Included, Excluded, or Forbidden) and how they are assigned to the user (via a Role, Group, or directly to the User). See the [hierarchy description above](#appy-permission-system). 
 
 These generated permissions directly relate to scope values generated for endpoints through rest-hapi. See [the rest-hapi docs](https://resthapi.com/docs/authorization.html#generating-route-scopes) for an example with a full list of scope values.
 
 ## Combining Permissions
 
+Since some permissions affect a broader range of endpoints (e.g. `create` or `user`) while others have a more specific affect (e.g. `createUser` or `readUser`), this allows for permissions to be combined efficiently for specific results. For example, say you wanted a user to be able to create, update, and read blogs but not delete them. You could accomplish this by assigning the `user` permission with the state `Included` and the `deleteUser` permission with the state `Forbidden`. These permissions will be reflected in the user's scope as so:
 
+scope: [`user`, `-deleteUser`]
 
+As another example, say you wanted a user to have read access to all resources (`read`:`Included`) except the `user` resource (`readUser`:`Forbidden`). This would result in a user scope of:
 
+scope: [`read`, `-readUser`]
+**NOTE:** While efficient, use this approach with caution as it will provide read access to all future resources added to the system.
+
+In general, when creating Roles, Groups, and combining Permissions, always follow the [principle of least privilege](https://en.wikipedia.org/wiki/Principle_of_least_privilege).
 
 # Authorization Options
 
