@@ -158,6 +158,7 @@ scope: [`user`, `-deleteUser`]
 As another example, say you wanted a user to have read access to all resources (`read`:`Included`) except the `user` resource (`readUser`:`Forbidden`). This would result in a user scope of:
 
 scope: [`read`, `-readUser`]
+
 **NOTE:** While efficient, use this approach with caution as it will provide read access to all future resources added to the system.
 
 In general, when creating Roles, Groups, and combining Permissions, always follow the [principle of least privilege](https://en.wikipedia.org/wiki/Principle_of_least_privilege).
