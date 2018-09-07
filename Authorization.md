@@ -169,7 +169,7 @@ While the appy permission system allows for detailed control over user authoriza
 
 ## Generating Scopes and Permissions
 
-By default, appy (via [rest-hapi](https://github.com/JKHeadley/rest-hapi)) automatically [generates scope values](https://github.com/JKHeadley/rest-hapi#generating-route-scopes) specific to each generated endpoint.  If the database has been seeded (via ``$ gulp seed``), then user permissions are also generated that match the generated endpoint scope values.  This makes endpoint authorization a simple task of assigning existing permissions/roles/groups to users.  
+By default, appy (via [rest-hapi](https://github.com/JKHeadley/rest-hapi)) automatically [generates scope values](https://resthapi.com/docs/authorization.html#generating-route-scopes) specific to each generated endpoint.  If the database has been seeded (via ``$ gulp seed``), then user permissions are also generated that match the generated endpoint scope values.  This makes endpoint authorization a simple task of assigning existing permissions/roles/groups to users.  
 
 However, when a new model is added to the appy starter code, endpoint scopes will be automatically generated but the corresponding permissions will not.  To generate new permissions and update the list, run the command ``$ gulp update-permissions``.
 
