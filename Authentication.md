@@ -40,4 +40,4 @@ Since the refresh token is tied to a session, it can be invalidated the same way
 - Not as secure as Session, but almost
 
 
-**NOTE** The appy authentication strategy can be set by modifying the ``restHapiConfig.authStrategy`` property in ``config.js``.
+**NOTE** The appy authentication strategy can be set by modifying the [``restHapiConfig.authStrategy``](https://github.com/JKHeadley/appy-backend/blob/master/config/index.js#L220) property in ``config/index.js``.
